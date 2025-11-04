@@ -1,34 +1,43 @@
 import React from 'react';
 import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
-const COURSES = [
-  { id: '1', title: 'Educação de Jovens e Adultos (EJA)', desc: 'Programa gratuito de alfabetização e ensino fundamental para adultos.' },
-  { id: '2', title: 'Cursos Técnicos Gratuitos', desc: 'Capacitação profissional oferecida por escolas técnicas estaduais.' },
-  { id: '3', title: 'Programa de Bolsas Universitárias', desc: 'Auxílio para ingresso em universidades públicas e privadas.' },
+const CURSOS = [
+  { id: '1', nome: 'Desenvolvimento Web' },
+  { id: '2', nome: 'Inteligência Artificial' },
+  { id: '3', nome: 'Design UX/UI' },
+  { id: '4', nome: 'Cibersegurança' },
 ];
 
 export default function Cursos() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Cursos e Programas Públicos</Text>
+    <LinearGradient colors={['#bae6fd', '#f0f9ff']} style={styles.container}>
+      <Text style={styles.title}>📘 Cursos Disponíveis</Text>
       <FlatList
-        data={COURSES}
-        keyExtractor={(i) => i.id}
+        data={CURSOS}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={styles.card}>
-            <Text style={styles.course}>{item.title}</Text>
-            <Text style={styles.desc}>{item.desc}</Text>
+            <Text style={styles.courseName}>{item.nome}</Text>
           </View>
         )}
       />
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16 },
-  title: { fontSize: 20, fontWeight: 'bold', marginBottom: 12 },
-  card: { marginBottom: 14, borderWidth: 1, borderColor: '#ddd', padding: 12, borderRadius: 8 },
-  course: { fontSize: 16, fontWeight: '500' },
-  desc: { color: '#555', marginTop: 4 },
+  container: { flex: 1, padding: 20 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 16, color: '#0c4a6e' },
+  card: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 12,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  courseName: { fontSize: 18, color: '#0369a1', fontWeight: '500' },
 });

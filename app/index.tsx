@@ -1,32 +1,53 @@
 import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Link } from 'expo-router';
 
 export default function Home() {
-  const router = useRouter();
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Bem-vindo ao Educa+</Text>
+    <LinearGradient colors={['#0ea5e9', '#38bdf8']} style={styles.container}>
+      <Text style={styles.title}>EducaPlus</Text>
       <Text style={styles.subtitle}>
-        Aplicativo voltado a divulgar cursos e programas de educação pública.
+        Aprenda, cresça e transforme seu futuro!
       </Text>
 
-      <View style={styles.btnContainer}>
-        <Button title="Ver Integrantes" onPress={() => router.push('/membros')} />
+      <View style={styles.buttons}>
+        <Link href="/cursos" asChild>
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Ver Cursos</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/membros" asChild>
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Membros</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/sobre" asChild>
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Sobre o App</Text>
+          </TouchableOpacity>
+        </Link>
       </View>
-      <View style={styles.btnContainer}>
-        <Button title="Ver Cursos" onPress={() => router.push('/cursos')} />
-      </View>
-      <View style={styles.btnContainer}>
-        <Button title="Sobre o Projeto" onPress={() => router.push('/sobre')} />
-      </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10 },
-  subtitle: { textAlign: 'center', color: '#555', marginBottom: 20 },
-  btnContainer: { marginVertical: 6, width: '70%' },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  title: { fontSize: 36, color: '#fff', fontWeight: 'bold', marginBottom: 8 },
+  subtitle: { fontSize: 16, color: '#e0f2fe', textAlign: 'center', marginBottom: 40 },
+  buttons: { width: '100%', gap: 16 },
+  button: {
+    backgroundColor: '#fff',
+    paddingVertical: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    elevation: 4,
+  },
+  buttonText: { fontSize: 16, fontWeight: '600', color: '#0369a1' },
 });
