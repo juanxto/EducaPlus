@@ -5,9 +5,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 type Member = { id: string; name: string; photo: any };
 
 const MEMBERS: Member[] = [
-  { id: '1', name: 'Juan Pablo Coelho', photo: require('../assets/icon.png') },
-  { id: '2', name: 'Maria Souza', photo: require('../assets/icon.png') },
-  { id: '3', name: 'Carlos Lima', photo: require('../assets/icon.png') },
+  { id: '1', name: 'Juan Pablo Rebelo Coelho', photo: require('../assets/icon.png') },
+  { id: '2', name: 'Maria Eduarda Fernandes Rocha', photo: require('../assets/icon.png') },
+  { id: '3', name: 'Victor de Carvalho Alves', photo: require('../assets/icon.png') },
 ];
 
 export default function Membros() {
@@ -24,7 +24,6 @@ export default function Membros() {
             <Image source={item.photo} style={styles.avatar} />
             <View style={styles.info}>
               <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.role}>Desenvolvedor</Text>
             </View>
           </View>
         )}
