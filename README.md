@@ -54,6 +54,7 @@ O **EducaPlus** tem como objetivo aproximar o cidadão do acesso à **educação
 
 ## 🎥 Demonstração em Vídeo
 📹 O vídeo demonstrando o funcionamento do app foi anexado junto à entrega da atividade no portal.
+Aqui está o link do video: https://youtube.com/shorts/8nFMjeyCgrY?feature=share
 
 ## 📄 Licença
 Este projeto é apenas para fins educacionais e não possui fins comerciais.
